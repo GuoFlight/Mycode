@@ -76,3 +76,13 @@ func HasCurHostRootPermissionNoPasswd(user string) (ret bool) {
 	}
 	return true
 }
+
+// IsValidMail 判断邮箱地址是否合法
+func IsValidMail(email string) bool {
+	if len(email) < 3 {
+		return false
+	}
+	// 用net/mail库解析
+	addr, err := mail.ParseAddress(email)
+	return err == nil && addr.Address == email
+}
